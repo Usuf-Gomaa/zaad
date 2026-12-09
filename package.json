@@ -11,6 +11,7 @@
     "prebuild": "node scripts/check-i18n.mjs",
     "i18n:check": "node scripts/check-i18n.mjs",
     "pretest:e2e": "node scripts/build-update-fixture.mjs",
+    "content:gaps:check": "node scripts/religious-gap-matrix.mjs --check",
     "content:status": "node scripts/reviewer-handoff.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",

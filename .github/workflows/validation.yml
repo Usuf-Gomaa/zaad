@@ -36,6 +36,7 @@ jobs:
         run: |
           npm run build
           npm run publication:check
+          npm run content:gaps:check
       - name: Verify official Caddy test binary
         shell: bash
         run: |
