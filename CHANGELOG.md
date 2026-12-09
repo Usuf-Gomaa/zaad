@@ -4,6 +4,10 @@ Use Conventional Commits and Semantic Versioning. Entries under Unreleased are d
 
 ## Unreleased — M04 shared infrastructure
 
+- Manual acceptance refinements: meaningful module icons, reduced-motion-aware feedback, stable bilingual language controls, new-du'a focus/scroll, shared/planner action spacing, informational dialog backdrop/Escape dismissal and focus restoration.
+- Removed public milestone badges and internal placeholder wording; added reusable gated Umrah record/step presentation and a reproducible 51-record religious gap matrix. No religious approvals or schema changes.
+- Current revision handoff: docs/M04_MANUAL_ACCEPTANCE_REFINEMENTS_REPORT.md; Draft PR #2 remains unmerged pending owner acceptance.
+
 - Engineering: GitHub Flow, milestone PR/checkpoint rules and bounded CI policy.
 - Architecture: owner-approved separate additive module persistence with explicitly independent backup/restore boundaries; existing personal/editorial schemas remain fixed.
 - M04 feature changes, measurements and validation are recorded in docs/M04_IMPLEMENTATION_REPORT.md before acceptance.
