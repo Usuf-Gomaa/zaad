@@ -1,7 +1,8 @@
 // Commit-level barrier shared by all application writes. No storage deletion is performed here.
 import { buildId } from "../release";
+import { secureId } from '../shared/ids';
 const leaseKey = "zaad-update-lease";
-const owner = crypto.randomUUID();
+const owner = secureId();
 type Lease = { owner: string; expires: number; target?: string };
 let renewal: ReturnType<typeof setInterval> | undefined;
 function lease(): Lease | undefined {

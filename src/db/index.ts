@@ -1,5 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import { writesFrozen, trackTransaction } from "../pwa/write-barrier";
+import { secureId } from '../shared/ids';
 export type Category = { id: string; name: string };
 export type Dua = {
   id: string;
@@ -78,7 +79,7 @@ export class ZaadDB extends Dexie {
   }
 }
 export const db = new ZaadDB();
-export const uid = () => crypto.randomUUID();
+export const uid = () => secureId();
 export const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
