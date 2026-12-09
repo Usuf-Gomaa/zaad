@@ -26,7 +26,7 @@ export function ModuleStoragePanel() {
   const [packs, setPacks] = useState<PackReceipt[]>([]);
   const manager = useRef<ContentPackManager | null>(null);
   const capabilities = detectCapabilities();
-  useUpdateGuard(!!error);
+  useUpdateGuard(busy || !!error);
   async function refresh() {
     setEstimate(await originStorageEstimate());
     if (manager.current) setPacks(await manager.current.installed());

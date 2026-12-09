@@ -24,6 +24,9 @@ select {
 }
 button,
 .button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-height: 44px;
   border: 1px solid #c9cfc5;
   border-radius: 10px;
@@ -125,6 +128,8 @@ p {
   align-items: start;
 }
 .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: #fffef9;
   border: 1px solid #dedfd3;
   border-radius: 18px;

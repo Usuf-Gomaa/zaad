@@ -37,6 +37,8 @@ try {
   for (let run = 0; run < 5; run++) {
     const context = await browser.newContext();
     const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Performance.enable");
     await page.addInitScript(() => {
       new MutationObserver((_, observer) => {
         if (document.querySelector("h1")) {
@@ -49,15 +51,8 @@ try {
     await page.getByRole("heading", { level: 1 }).waitFor();
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
-      await new Promise((resolve) =>
-        navigator.serviceWorker.controller
-          ? resolve()
-          : navigator.serviceWorker.addEventListener(
-              "controllerchange",
-              resolve,
-              { once: true },
-            ),
-      );
+      // First visit is intentionally uncontrolled: the worker does not claim clients.
+      // ready confirms activation/precache; do not wait forever for controllerchange.
     });
     const startup = await page.evaluate(() => ({
       headingMs: window.__zaadHeadingMs,
@@ -93,8 +88,6 @@ try {
         originEstimate: await navigator.storage.estimate(),
       };
     });
-    const cdp = await context.newCDPSession(page);
-    await cdp.send("Performance.enable");
     const metrics = (await cdp.send("Performance.getMetrics")).metrics;
     samples.push({
       ...startup,
@@ -111,6 +104,7 @@ try {
   const page = await context.newPage();
   await page.goto(origin + "/more");
   await page.getByLabel("اللغة", { exact: true }).selectOption("en");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   const dailySelections = Array.from({ length: 1000 }, (_, index) => {
     const day = new Date(Date.UTC(2020, 0, index + 1))
       .toISOString()
