@@ -6,6 +6,8 @@ ZAAD helps users organize personal du'as, daily tasks and trip-specific Umrah pr
 
 **Version:** 0.4.0 · **Status:** active development / deployment preparation · **Repository:** [Usuf-Gomaa/zaad](https://github.com/Usuf-Gomaa/zaad)
 
+**M03 planning update (2026-12-09):** final web/PWA-only expansion scope, architecture, privacy/free-tier model and review inventories are specified in [Master Specification v2](docs/ZAAD_MASTER_SPECIFICATION_V2.md) and [the M03 checklist](docs/MASTER_CHECKLIST.md). These supersede conflicting future product decisions, not the implemented-feature status below. No new module, analytics service, Cloudflare deployment or M04 work is activated. Private standalone scholar exports are local/Git-ignored; use [the religious review master plan](docs/RELIGIOUS_REVIEW_MASTER_PLAN.md) for handling instructions.
+
 > All 51 religious records remain pending qualified scholarly review. Public builds exclude unapproved guidance and draft FAQ answers. Source observations, reviewer feedback and qualified approval are separate states. ZAAD is not an approved religious authority or a deployed complete Umrah guide.
 
 ## Features

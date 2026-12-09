@@ -26,3 +26,6 @@ zaad-editorial-feedback*.json
 zaad-editorial-feedback*.csv
 zaad-review-*.json
 zaad-review-*.csv
+
+# Standalone scholar handoffs contain unapproved drafts and future reviewer responses.
+.private-editorial/
