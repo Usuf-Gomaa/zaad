@@ -23,10 +23,22 @@ The first approved module persistence must use an explicit separate module backu
 
 ## Failure and recovery strategy for B
 
-Prevalidate the entire incoming module payload before opening a write transaction. Stage/replace only stores inside `zaad-modules` in one module-DB transaction, preserving the old module snapshot on failure. Restore existing personal v2 separately using its already-tested transaction. Explain that success of one independent import does not imply the other succeeded; retain retry/export paths and do not delete either database on rollback or cache cleanup.
+Prevalidate the entire incoming module payload before opening a write transaction. Merge missing records only inside `zaad-modules` in one module-DB transaction, preserving the old module snapshot on failure. Restore existing personal v2 separately using its already-tested transaction. Explain that success of one independent import does not imply the other succeeded; retain retry/export paths and do not delete either database on rollback or cache cleanup.
 
 All mutations use the existing serialized save queue and origin write barrier. Account for in-flight module transactions in the update checkpoint. On quota/permission/upgrade failure, keep exact editor data in memory, show a recoverable error and never claim a successful save. Old app rollback must not delete/modify the additive DB. Test with synthetic isolated fixtures, never the owner's existing browser data.
 
 ## Approval and implementation boundary
 
 The owner approved B and repeated the constraints in an explicit follow-up. Introduce only the minimum M04 module preferences/daily-selection stores; no full future Quran/prayer/fasting datasets. Module import/export remains independently named/versioned, with validation before a transaction, non-destructive conflict handling and retry. No unified atomic restore is claimed. Cache Storage holds reconstructible packs, not personal DB records; removal must avoid every personal/editorial store. Measure separation overhead rather than claiming a performance improvement from the design alone.
+
+## Implemented M04 contract
+
+`src/db/modules.ts` owns v1 stores preferences (`id`) and dailySelections (`id,module,localDay`). Daily selection identity is module + local civil day; remembered choices are not silently replaced. No religious text or future corpus is stored here.
+
+Module backup is `format: zaad-modules, version: 1`; core remains `format: zaad, version: 2`. Each rejects the other's format. Module import adds absent IDs, ignores identical records and aborts the entire transaction on any differing existing record. It never clears/replaces stores. Reject unknown keys, duplicates, invalid dates/types/IDs, >20,000 rows/table or files >2 MiB. The UI validates before confirmation and resets the file input for retry. FileReader provides a fallback for module imports. Core restore retains its existing explicit replace confirmation confined to core data; deletion names that scope. Editorial exports remain independent.
+
+Repositories and pack mutations share SaveQueue. Module dbcore tracks transactions and rejects writes during an update lease, including direct writes. Fully rolled-back imports report errors outside the queue so failures do not strand read-only exports. Tests inject second-store quota failure after first-store insertion and verify rollback/retry; also conflict rollback, invalid inputs, idempotency, same-day preservation, exact core/editorial snapshots and update freezes. Synthetic injection is not proof of every physical quota implementation.
+
+## Future portable envelope boundary
+
+Keep adapters independently versioned: scope ID, schema/format versions, validator, export, import and outcome. A future envelope can carry core/module/editorial sections with checksums and a compatibility manifest, without flattening ownership or reusing core-v2's format number. Approve a recovery coordinator first: export-before-change checkpoints, explicit section selection, staged validation, durable recovery journal, idempotent resume/compensation. Test interruption after each section, checkpoint quota failure and older-app rollback. Compensation can fail; disclose partial completion and allow independent retry/export. M04 supplies independent operations, not coordinated restore.

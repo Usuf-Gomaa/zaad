@@ -1,0 +1,299 @@
+{
+  "sourceCodeCheckpoint": "b964cd4 (same application sources as measured pre-commit build)",
+  "build": {
+    "version": "0.4.0",
+    "measuredAt": "2026-12-09T07:48:00.596Z",
+    "artifactBytes": 833522,
+    "precacheEntries": 30,
+    "coreCacheBytes": 813230,
+    "initialEntry": "/assets/index-Bu8Yph-V.js",
+    "initialEntryBytes": 449016,
+    "javascript": [
+      {
+        "path": "assets/DayPage-Bdo84EKE.js",
+        "bytes": 5838,
+        "gzipBytes": 2366,
+        "brotliBytes": 1949
+      },
+      {
+        "path": "assets/DuasPage-BgtFgEx_.js",
+        "bytes": 7133,
+        "gzipBytes": 2832,
+        "brotliBytes": 2388
+      },
+      {
+        "path": "assets/EvidenceSheet-CZ0xIE-O.js",
+        "bytes": 12049,
+        "gzipBytes": 4113,
+        "brotliBytes": 3482
+      },
+      {
+        "path": "assets/FaqPage-BQoQ4Q6b.js",
+        "bytes": 4534,
+        "gzipBytes": 2085,
+        "brotliBytes": 1736
+      },
+      {
+        "path": "assets/index-Bu8Yph-V.js",
+        "bytes": 449016,
+        "gzipBytes": 145701,
+        "brotliBytes": 124520
+      },
+      {
+        "path": "assets/ModuleDirectory-DkSkisaf.js",
+        "bytes": 1611,
+        "gzipBytes": 757,
+        "brotliBytes": 664
+      },
+      {
+        "path": "assets/modules-C-pcbJEb.js",
+        "bytes": 4259,
+        "gzipBytes": 1609,
+        "brotliBytes": 1463
+      },
+      {
+        "path": "assets/MorePage-MwC6CfvK.js",
+        "bytes": 15327,
+        "gzipBytes": 5449,
+        "brotliBytes": 4693
+      },
+      {
+        "path": "assets/PersonalTools-DMIj4TW5.js",
+        "bytes": 1065,
+        "gzipBytes": 636,
+        "brotliBytes": 545
+      },
+      {
+        "path": "assets/plus-C6yAVjBq.js",
+        "bytes": 322,
+        "gzipBytes": 255,
+        "brotliBytes": 237
+      },
+      {
+        "path": "assets/published-CTTMZ8aC.js",
+        "bytes": 27,
+        "gzipBytes": 47,
+        "brotliBytes": 31
+      },
+      {
+        "path": "assets/SupportPage-PbUFHup7.js",
+        "bytes": 1769,
+        "gzipBytes": 775,
+        "brotliBytes": 624
+      },
+      {
+        "path": "assets/UmrahPage-CysfoU3c.js",
+        "bytes": 7800,
+        "gzipBytes": 3104,
+        "brotliBytes": 2611
+      },
+      {
+        "path": "assets/UnavailableModule-CKOZRftB.js",
+        "bytes": 608,
+        "gzipBytes": 322,
+        "brotliBytes": 266
+      },
+      {
+        "path": "assets/useModulePreferences-cGMJ0icj.js",
+        "bytes": 363,
+        "gzipBytes": 255,
+        "brotliBytes": 217
+      },
+      {
+        "path": "assets/user-labels-CRs5kceU.js",
+        "bytes": 399,
+        "gzipBytes": 283,
+        "brotliBytes": 227
+      },
+      {
+        "path": "assets/useUpdateGuard-hO6WpHTQ.js",
+        "bytes": 169,
+        "gzipBytes": 161,
+        "brotliBytes": 138
+      },
+      {
+        "path": "sw.js",
+        "bytes": 19851,
+        "gzipBytes": 6629,
+        "brotliBytes": 6008
+      }
+    ],
+    "fontBytes": 280760,
+    "approvedReferencePackBytes": 0,
+    "budgets": {
+      "coreShellBytes": 3145728,
+      "quranPackBytes": 15728640,
+      "referenceContentBytes": 31457280
+    },
+    "caveats": [
+      "Raw cached response payload bytes exclude browser cache/DB metadata and temporary update copies.",
+      "Compression sizes are local estimates, not proof of production transfer encoding.",
+      "Quran/reference pack budgets are provisional; no corpus is installed in M04.",
+      "Runtime memory, personal DB storage and CPU are not artifact sizes."
+    ]
+  },
+  "runtime": {
+    "measuredAt": "2026-12-09T07:48:11.952Z",
+    "browser": "159.0.8154.6",
+    "samples": [
+      {
+        "headingMs": 317.7999999523163,
+        "fcpMs": 148,
+        "transferBytes": 262917,
+        "routeAutomationMs": 363.2675999999999,
+        "cache": {
+          "keys": [
+            "workbox-precache-v2-http://127.0.0.1:4290/"
+          ],
+          "entries": 30,
+          "responsePayloadBytes": 813230,
+          "originEstimate": {
+            "quota": 10738413281,
+            "usage": 995041,
+            "usageDetails": {
+              "caches": 827734,
+              "indexedDB": 147456,
+              "serviceWorkerRegistrations": 19851
+            }
+          }
+        },
+        "jsHeapUsedBytes": 6006916,
+        "taskDurationSeconds": 0.219392
+      },
+      {
+        "headingMs": 289.40000009536743,
+        "fcpMs": 104,
+        "transferBytes": 262917,
+        "routeAutomationMs": 348.22209999999995,
+        "cache": {
+          "keys": [
+            "workbox-precache-v2-http://127.0.0.1:4290/"
+          ],
+          "entries": 30,
+          "responsePayloadBytes": 813230,
+          "originEstimate": {
+            "quota": 10738413281,
+            "usage": 995041,
+            "usageDetails": {
+              "caches": 827734,
+              "indexedDB": 147456,
+              "serviceWorkerRegistrations": 19851
+            }
+          }
+        },
+        "jsHeapUsedBytes": 6051104,
+        "taskDurationSeconds": 0.200585
+      },
+      {
+        "headingMs": 273.39999985694885,
+        "fcpMs": 100,
+        "transferBytes": 262917,
+        "routeAutomationMs": 373.8768,
+        "cache": {
+          "keys": [
+            "workbox-precache-v2-http://127.0.0.1:4290/"
+          ],
+          "entries": 30,
+          "responsePayloadBytes": 813230,
+          "originEstimate": {
+            "quota": 10738413281,
+            "usage": 995041,
+            "usageDetails": {
+              "caches": 827734,
+              "indexedDB": 147456,
+              "serviceWorkerRegistrations": 19851
+            }
+          }
+        },
+        "jsHeapUsedBytes": 6068284,
+        "taskDurationSeconds": 0.192591
+      },
+      {
+        "headingMs": 296.39999985694885,
+        "fcpMs": 100,
+        "transferBytes": 262917,
+        "routeAutomationMs": 357.91709999999966,
+        "cache": {
+          "keys": [
+            "workbox-precache-v2-http://127.0.0.1:4290/"
+          ],
+          "entries": 30,
+          "responsePayloadBytes": 813230,
+          "originEstimate": {
+            "quota": 10738413281,
+            "usage": 995041,
+            "usageDetails": {
+              "caches": 827734,
+              "indexedDB": 147456,
+              "serviceWorkerRegistrations": 19851
+            }
+          }
+        },
+        "jsHeapUsedBytes": 6086656,
+        "taskDurationSeconds": 0.198422
+      },
+      {
+        "headingMs": 308.7999999523163,
+        "fcpMs": 104,
+        "transferBytes": 262917,
+        "routeAutomationMs": 851.2444000000005,
+        "cache": {
+          "keys": [
+            "workbox-precache-v2-http://127.0.0.1:4290/"
+          ],
+          "entries": 30,
+          "responsePayloadBytes": 813230,
+          "originEstimate": {
+            "quota": 10738413281,
+            "usage": 995041,
+            "usageDetails": {
+              "caches": 827734,
+              "indexedDB": 147456,
+              "serviceWorkerRegistrations": 19851
+            }
+          }
+        },
+        "jsHeapUsedBytes": 4916072,
+        "taskDurationSeconds": 0.203503
+      }
+    ],
+    "medians": {
+      "coldHeadingMs": 296.39999985694885,
+      "routeAutomationMs": 363.2675999999999,
+      "jsHeapUsedBytes": 6051104
+    },
+    "syntheticModuleBackup": {
+      "records": 1000,
+      "inputBytes": 148903,
+      "exportedBytes": 232940,
+      "importAutomationMs": 355.7471999999998,
+      "exportAutomationMs": 265.8901999999998,
+      "originEstimateBefore": {
+        "quota": 10738339527,
+        "usage": 921287,
+        "usageDetails": {
+          "caches": 827708,
+          "indexedDB": 73728,
+          "serviceWorkerRegistrations": 19851
+        }
+      },
+      "originEstimateAfter": {
+        "quota": 10738818759,
+        "usage": 1400519,
+        "usageDetails": {
+          "caches": 827708,
+          "indexedDB": 552960,
+          "serviceWorkerRegistrations": 19851
+        }
+      }
+    },
+    "limitations": [
+      "Desktop Chromium, isolated new contexts, loopback Vite preview, no WAN/mobile network; not physical-device/Safari validation.",
+      "Timings include browser automation overhead and are observations, not acceptance guarantees.",
+      "JS heap is not total browser/process RAM. Origin estimates include caches and database metadata; they are not exact per-database sizes.",
+      "No same-database comparator: these measurements do not establish a performance benefit from database separation.",
+      "No approved Quran corpus/search or pack installed. Search/full-corpus measurements remain future gates.",
+      "Resource transfer sum covers page requests, not service-worker precache downloads. Cold means new browser context, not cleared OS/server filesystem caches."
+    ]
+  }
+}

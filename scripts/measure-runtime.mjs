@@ -173,11 +173,12 @@ try {
       originEstimateAfter: after,
     },
     limitations: [
-      "Desktop Chromium, isolated new contexts, local uncompressed preview; not physical-device/Safari validation.",
+      "Desktop Chromium, isolated new contexts, loopback Vite preview, no WAN/mobile network; not physical-device/Safari validation.",
       "Timings include browser automation overhead and are observations, not acceptance guarantees.",
       "JS heap is not total browser/process RAM. Origin estimates include caches and database metadata; they are not exact per-database sizes.",
       "No same-database comparator: these measurements do not establish a performance benefit from database separation.",
       "No approved Quran corpus/search or pack installed. Search/full-corpus measurements remain future gates.",
+      "Resource transfer sum covers page requests, not service-worker precache downloads. Cold means new browser context, not cleared OS/server filesystem caches.",
     ],
   };
   mkdirSync("test-results", { recursive: true });

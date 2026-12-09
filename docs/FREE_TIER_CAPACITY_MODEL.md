@@ -89,3 +89,7 @@ Operational thresholds: target ≤70k script requests, ≤3m reads and ≤80k to
 ## Conclusion and acceptance gate
 
 At 10,000 DAU, modest one-request daily aggregation is **plausible on Free under normal assumptions**, not proven at arbitrary churn/backlog/abuse. D1 writes are the first likely constraint; cleanup/index overhead cannot be omitted. M09 must measure real D1 metadata, storage, CPU and peaks and demonstrate admission/cleanup behavior without automatic Paid upgrades. Otherwise keep analytics off. Reconcile other account projects' usage before activation; the public static PWA can launch without this optional service.
+
+## M04 extension — 2026-12-09
+
+The original 10k model above remains historical planning. [Scalability/failure isolation](SCALABILITY_AND_FAILURE_ISOLATION_PLAN.md) expands to 1k/10k/50k/100k/1m installations and proposes an initial cap of 8k accepted installation-days/day, including backlog. No analytics/cloud resources activated. Sampling, actual index/admission overhead and account-wide quotas require M09 validation. Full collection at 50k already exceeds modelled Free D1 capacity; drop telemetry rather than introduce a paid dependency.

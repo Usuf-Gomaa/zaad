@@ -42,3 +42,9 @@ Test current and previous two stable major browser releases available at QA time
 - [Periodic background synchronization](https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API): limited availability and browser-controlled execution, not a dependable alarm clock.
 
 Checked on 2026-12-09. Record fresh compatibility evidence during M04/M10; this research does not replace real-device tests.
+
+## M04 verification — 2026-12-09
+
+Desktop Chromium 159.0.8154.6: 12 local browser tests pass for offline bilingual reload, drafts during language switching, old v2 backups, trip progress, module pins/planned routes, 320px reflow, import-conflict rollback, review and real waiting-worker/multi-tab protection. Unit tests add UUID/capability fallbacks, local-day DST/timezone/leap boundaries and synthetic quota failures. Secure IDs now use getRandomValues when randomUUID is absent. Module import falls back to FileReader. Optional storage estimates/cache support degrade explicitly. Gzip/authenticated routing tested over loopback Caddy only.
+
+Remote Linux CI and its exact final state are recorded in [M04 report](M04_IMPLEMENTATION_REPORT.md); an initial English 320px overflow was caught there and fixed with text wrapping, retaining strict assertions. Physical Android/iPhone, Safari/Home Screen Files, Firefox/Edge, actual eviction/storage pressure, VoiceOver/TalkBack/NVDA and remote TLS remain unverified. Earlier requirements remain targets, not new evidence. See [measurement plan](PERFORMANCE_AND_STORAGE_BUDGET.md).

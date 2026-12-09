@@ -51,3 +51,18 @@ Updated 2026-12-09. Checked items mean delivered planning/export artifacts or ve
 - [x] Existing public/local-review/remote-staging configurations and artifacts retained; current public allowlist stays empty.
 
 Unchecked external acceptance is a real gate, not a failed export. See the acceptance report for exact validation evidence and remaining blockers.
+
+## M04 engineering checkpoint — 2026-12-09
+
+- [x] M03 accepted docs merged via PR #1; private handoff/source hashes intact and ignored.
+- [x] Owner approved additive zaad-modules v1 and independent imports; core v2/personal backup v2/editorial v1 preserved.
+- [x] Bilingual registry/lazy routes, compact quick access/directory, honest planned states and shared status/capability/civil-day utilities.
+- [x] Non-destructive module import; synthetic quota/conflict rollback, retry and update barrier tests.
+- [x] Verified pack foundations with empty catalog; no new corpus/search implementation.
+- [x] Local 56 unit/integration, 12 browser tests; public build/gate, i18n, security, 21 Caddy loopback checks and audit zero vulnerabilities. Final CI status in M04 report.
+- [x] Measured artifact/cache and synthetic runtime/backup cost; no DB separation speed claim.
+- [ ] Owner M04 acceptance/authorized merge; physical-device/Safari/screen-reader QA.
+- [ ] Real-pack cross-tab locking/crash reconciliation, licensed corpus/search verification and future coordinated restore tests.
+- [ ] Explicit M05 authorization. No deployment, analytics, new cloud resources, paid usage or scholarly approval.
+
+Historical M03 statements that M04 had not started are superseded by this dated checkpoint.

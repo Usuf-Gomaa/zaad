@@ -236,3 +236,7 @@ Remaining work includes qualified religious review, independently reviewed Engli
 ## License
 
 No project-wide open-source license has been selected. Bundled fonts and dependencies retain their own notices; see `public/FONT-LICENSE.txt` and their packages.
+
+## M04 development checkpoint
+
+Application version remains 0.4.0 pending an accepted release. [M04 draft PR #2](https://github.com/Usuf-Gomaa/zaad/pull/2) adds shared module navigation, lazy bilingual routes, independent module backups and verified pack foundations. Existing personal/editorial schemas and backup v2 remain intact. Planned modules are explicitly unavailable; no new religious corpus is published. See [implementation/acceptance report](docs/M04_IMPLEMENTATION_REPORT.md), [storage decision](docs/STORAGE_ARCHITECTURE_DECISION.md), [engineering workflow](CONTRIBUTING.md) and [performance plan](docs/PERFORMANCE_AND_STORAGE_BUDGET.md). No deployment or analytics activation.

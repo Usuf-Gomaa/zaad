@@ -20,3 +20,11 @@ Use Conventional Commits and Semantic Versioning. Entries under Unreleased are d
 - Protected editorial review, partial-source addendum observations, feedback/history/exports and strict publication gate.
 - Public/local-review/network-only reviewer builds, safe worker updates and Caddy hosting preparation.
 - Application/source uploaded to GitHub without deploying the website; no scholarly approvals granted.
+
+### M04 implementation details (unreleased)
+
+- Added eleven-module registry/directory, three compact shortcuts, bilingual planned states and lazy route chunks while preserving existing routes.
+- Added independently validated module backup v1 with merge-only conflict rollback, same-day selection foundation, queue/update barriers and synthetic failure recovery coverage.
+- Added capability/timezone/secure-ID utilities and approved-manifest pack lifecycle foundation; no corpus approved or installed.
+- Captured form values before serialized saves; clarified core deletion scope and ensured narrow-screen text wrapping across platform fonts.
+- Added bounded GitHub validation, reproducible build/runtime measurements and Caddy gzip delivery checks. Patched build-only minimatch 11.0.9 to 11.0.12; no application dependency/API or schema release change.
