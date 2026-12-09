@@ -1,0 +1,62 @@
+name: ZAAD checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zaad-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    name: ZAAD validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: true
+      CADDY_BIN: ${{ github.workspace }}/.tools/caddy/caddy
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Type and localization checks
+        run: |
+          npm run typecheck
+          npm run i18n:check
+      - name: Unit and integration tests
+        run: npm test
+      - name: Public build and publication gate
+        run: |
+          npm run build
+          npm run publication:check
+      - name: Verify official Caddy test binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tools/caddy
+          release=https://github.com/caddyserver/caddy/releases/download/v2.11.9
+          curl --fail --silent --show-error --location "$release/caddy_2.11.9_linux_amd64.tar.gz" -o .tools/caddy.tar.gz
+          curl --fail --silent --show-error --location "$release/caddy_2.11.9_checksums.txt" -o .tools/caddy-checksums.txt
+          expected=$(awk '$2 == "caddy_2.11.9_linux_amd64.tar.gz" {print $1}' .tools/caddy-checksums.txt)
+          test -n "$expected"
+          printf '%s  %s\n' "$expected" .tools/caddy.tar.gz | sha512sum --check -
+          tar -xzf .tools/caddy.tar.gz -C .tools/caddy caddy
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser integration tests
+        run: npm run test:e2e
+      - name: Hosting and security checks
+        run: |
+          npm run security:check
+          npm run hosting:test
+      - name: Build footprint budget
+        run: npm run measure:build
+      - name: Dependency security audit
+        run: npm audit

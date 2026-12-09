@@ -21,7 +21,10 @@
     "staging:build": "node scripts/build-staging.mjs",
     "security:check": "node scripts/check-hosting.mjs",
     "publication:check": "node scripts/check-publication.mjs",
-    "hosting:test": "node scripts/test-hosting.mjs"
+    "hosting:test": "node scripts/test-hosting.mjs",
+    "typecheck": "tsc -b",
+    "measure:build": "node scripts/measure-build.mjs",
+    "measure:runtime": "node scripts/measure-runtime.mjs"
   },
   "dependencies": {
     "@fontsource/noto-naskh-arabic": "^5.3.0",
@@ -53,6 +56,7 @@
   "overrides": {
     "workbox-build": {
       "glob": "^14.0.2"
-    }
+    },
+    "minimatch@^11.0.5": "11.0.12"
   }
 }

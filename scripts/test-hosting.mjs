@@ -25,6 +25,8 @@ try {
   for (const path of ['/review','/review/faq','/review-build.json','/missing.js']) { assert.equal((await fetch(publicOrigin+path)).status,404,path); checks++; }
   const asset = readdirSync('dist/assets').find(f => f.endsWith('.js'));
   assert.equal((await fetch(publicOrigin+'/assets/'+asset)).headers.get('cache-control'),'public, max-age=31536000, immutable'); checks++;
+  const compressed = await fetch(publicOrigin+'/assets/'+asset,{headers:{'Accept-Encoding':'gzip'}});
+  assert.equal(compressed.headers.get('content-encoding'),'gzip'); assert.ok((await compressed.text()).length > 0); checks++;
   const sw=await fetch(publicOrigin+'/sw.js'); assert.equal(sw.status,200); assert.ok(sw.headers.get('content-type').includes('javascript')); assert.equal(sw.headers.get('cache-control'),'no-cache'); checks++;
   console.log(`PASS: ${checks} real Caddy loopback authentication/routing/cache scenarios. No remote deployment or public TLS validation.`);
 } finally { server.kill(); }
