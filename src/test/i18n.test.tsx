@@ -10,7 +10,7 @@ import { MemoryRouter } from "react-router-dom";
 import { applyLanguage, t } from "../i18n";
 import { selectLanguage } from "../i18n/preferences";
 import { LanguageSelect } from "../components/LanguageSelect";
-import { DuaEditor } from "../main";
+import { DuaEditor } from "../features/duas/DuaEditor";
 import { db, seed, exportBackup, restoreBackup, type Dua } from "../db";
 import { FaqPage } from "../features/faq/FaqPage";
 import { draftRecords } from "../content/drafts";

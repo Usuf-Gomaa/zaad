@@ -7,6 +7,7 @@
   box-sizing: border-box;
 }
 html {
+  scroll-padding-bottom: 8rem;
   background: #f6f3eb;
   color: #183b33;
   font-family: "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
@@ -624,3 +625,13 @@ html[lang="en"] [lang="ar"] {
 /* Long evidence locators and source provenance stay within mobile cards. */
 .source-observations dd { margin-inline-start: 0; overflow-wrap: anywhere; }
 .source-provenance { display: block; overflow-wrap: anywhere; margin-block: .75rem; }
+.skip-link { position: absolute; inset-inline-start: 1rem; top: -6rem; z-index: 100; padding: .65rem; background: #fffef9; }
+.skip-link:focus { top: .5rem; }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.module-card { display: flex; flex-direction: column; align-items: stretch; gap: .65rem; min-width: 0; }
+.module-card h2, .module-card p { margin-block: .2rem; }
+.module-card .badge { align-self: flex-start; }
+.dashboard-links { margin-block: 1rem; padding: 1rem; border: 1px solid #c9cfc5; border-radius: 12px; }
+.dashboard-links h2 { font-size: 1.15rem; margin-top: 0; }
+.quick-grid { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: .75rem; }
+.module-card .button, .unavailable-module .button { white-space: normal; overflow-wrap: anywhere; }

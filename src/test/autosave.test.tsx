@@ -6,7 +6,8 @@ import {
   waitFor,
   cleanup,
 } from "@testing-library/react";
-import { DuaEditor, PersistedCheckbox } from "../main";
+import { DuaEditor } from "../features/duas/DuaEditor";
+import { PersistedCheckbox } from "../components/PersonalTools";
 import { db, seed, type Dua } from "../db";
 const dua: Dua = {
   id: "component",
