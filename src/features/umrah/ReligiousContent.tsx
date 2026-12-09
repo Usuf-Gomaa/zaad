@@ -1,3 +1,7 @@
+import {
+  GuidanceSteps,
+  GuidanceSequence,
+} from "../../components/GuidanceSteps";
 import { isEditorialEnvironment } from "../../content/editorial-mode";
 // localized-ui
 import { t as tr, useLanguage, getLanguage } from "../../i18n";
@@ -76,7 +80,7 @@ export function ReligiousContent({
           </p>
         </div>
       )}
-      <ol className="microsteps">
+      <GuidanceSequence>
         {shown.map((record) => (
           <li key={record.id} data-record-id={record.id}>
             <div className="section-head">
@@ -124,16 +128,13 @@ export function ReligiousContent({
                 </p>
               </details>
             )}
-            {(localizedReligious(record, getLanguage())?.steps.length || 0) >
-              0 && (
-              <ul>
-                {localizedReligious(record, getLanguage())?.steps.map(
-                  (step, i) => (
-                    <li key={i}>{step}</li>
-                  ),
-                )}
-              </ul>
-            )}
+            <GuidanceSteps
+              steps={
+                preview
+                  ? record.stepsAr
+                  : localizedReligious(record, getLanguage())?.steps || []
+              }
+            />
             <p>
               <small>
                 {tr(legalLabels[record.legalClass])} ·{" "}
@@ -174,7 +175,7 @@ export function ReligiousContent({
             {preview && renderEditorialTools?.(record)}
           </li>
         ))}
-      </ol>
+      </GuidanceSequence>
       {selected && (
         <EvidenceSheet
           record={selected}

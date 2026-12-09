@@ -61,7 +61,7 @@ test("offline hard reload, drafts, checklist, trip reset and backup restore", as
   const path = await download.path();
   expect(path).toBeTruthy();
   page.on("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "مسح البيانات المحلية" }).click();
+  await page.getByRole("button", { name: "مسح بيانات الأدعية والمخطط والرحلات" }).click();
   await expect(page.getByText("حُذفت البيانات المحلية")).toBeVisible();
   await page
     .getByLabel("استعادة نسخة (تستبدل البيانات الحالية)")

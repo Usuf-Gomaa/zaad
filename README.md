@@ -18,7 +18,7 @@ ZAAD helps users organize personal du'as, daily tasks and trip-specific Umrah pr
 - **Day planner:** date/time scheduling, categories, editing, completion, reordering and archive/restore.
 - **Trip-based Umrah tracking:** six stages with isolated progress per trip and gender-aware views. Tracking does not automatically determine religious validity or penalties.
 - **Bilingual UI:** Arabic RTL and English LTR, persistent language selection and exact preservation of user-authored notes and du'as.
-- **Data portability:** versioned IndexedDB storage, validated JSON backups and atomic restore with older-backup compatibility.
+- **Data portability:** validated personal backup v2 with atomic restore inside the core database. Module backup v1 and editorial exports have independent restore boundaries; no cross-database atomic restore.
 - **Safe PWA updates:** version/What's New, explicit activation confirmation, pending-write checkpoints, a two-phase worker handshake and multi-window protection.
 - **Editorial review:** 34 rite records, 16 FAQ drafts and one supplication candidate, with evidence references, verification gaps, audience labels and historical comparisons.
 - **Reviewer feedback:** local per-record notes, optional reviewer-entered name/decision, history and JSON/CSV export. Source-document fingerprints prevent silently reusing feedback decisions on changed source material.
@@ -61,7 +61,7 @@ Public/local PWA: precached assets + explicit safe-update lifecycle
 Remote staging: whole-origin authentication + no offline draft worker
 ```
 
-Application version, content edition and database schema are independent. The user database and backup format remain **v2**; reviewer feedback uses a separate **v1** editorial database. Personal features require no server or account.
+Application version, content edition and database schema are independent. Core `zaad` and personal backup remain **v2**; reviewer feedback uses `zaad-editorial` **v1**. M04 adds `zaad-modules` **v1** and its independently versioned backup for module preferences/daily-selection foundations. Export each applicable scope before moving origins. Personal features require no server or account.
 
 ## Getting started
 
@@ -236,3 +236,7 @@ Remaining work includes qualified religious review, independently reviewed Engli
 ## License
 
 No project-wide open-source license has been selected. Bundled fonts and dependencies retain their own notices; see `public/FONT-LICENSE.txt` and their packages.
+
+## M04 development checkpoint
+
+Application version remains 0.4.0 pending an accepted release. [M04 draft PR #2](https://github.com/Usuf-Gomaa/zaad/pull/2) adds shared module navigation, lazy bilingual routes, independent module backups and verified pack foundations. Existing personal/editorial schemas and backup v2 remain intact. Planned modules are explicitly unavailable; no new religious corpus is published. See [implementation/acceptance report](docs/M04_IMPLEMENTATION_REPORT.md), [storage decision](docs/STORAGE_ARCHITECTURE_DECISION.md), [engineering workflow](CONTRIBUTING.md) and [performance plan](docs/PERFORMANCE_AND_STORAGE_BUDGET.md). No deployment or analytics activation.

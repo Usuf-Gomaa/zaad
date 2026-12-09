@@ -13,7 +13,7 @@ import {
   localizedReligious,
 } from "../content/localization";
 import { t, useLanguage } from "../i18n";
-import { SourceObservations } from '../features/review/SourceObservations';
+import { SourceObservations } from "../features/review/SourceObservations";
 function EvidenceEntry({ e, registry }: { e: Evidence; registry: Source[] }) {
   const locale = useLanguage();
   const source = registry.find((s) => s.id === e.sourceId);
@@ -112,12 +112,31 @@ export function EvidenceSheet({
   const allowed = !record || preview || isPublishedInLocale(record, locale);
   const copy = record ? localizedReligious(record, locale) : undefined;
   useEffect(() => {
+    const previous = document.activeElement;
     ref.current?.showModal();
+    return () => {
+      if (previous instanceof HTMLElement && previous.isConnected)
+        previous.focus({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog
       ref={ref}
-      onCancel={close}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        if (
+          event.clientX < box.left ||
+          event.clientX > box.right ||
+          event.clientY < box.top ||
+          event.clientY > box.bottom
+        )
+          close();
+      }}
       aria-labelledby="evidence-title"
       className="evidence-sheet"
     >
@@ -165,7 +184,9 @@ export function EvidenceSheet({
               {record.provenance.recordId}
             </dd>
           </dl>
-          {preview && <SourceObservations record={record} registry={registry} />}
+          {preview && (
+            <SourceObservations record={record} registry={registry} />
+          )}
           {!record.evidence.length && (
             <p>{t("لا دليل محدد لهذا السجل حتى الآن.")}</p>
           )}

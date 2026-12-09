@@ -103,11 +103,14 @@ test("Arabic and English work offline; language changes retain exact drafts, FAQ
   for (const path of ["/", "/duas", "/umrah", "/more", "/faq", "/support"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
+    const layout = await page.evaluate(() => ({
+      fits: document.documentElement.scrollWidth <= innerWidth,
+      overflowing: [...document.querySelectorAll('main *')].filter(element => {
+        const box = element.getBoundingClientRect();
+        return box.width > 1 && (box.right > innerWidth + 1 || box.left < -1);
+      }).map(element => ({ tag: element.tagName, class: element.className, text: element.textContent?.slice(0, 100) })).slice(0, 12),
+    }));
+    expect(layout.fits, `${path}: ${JSON.stringify(layout.overflowing)}`).toBe(true);
   }
   // A pre-language v2 backup has no language preference; restore it through the real UI.
   await page.goto("/more");

@@ -13,7 +13,7 @@ export async function initializeLanguage() {
 export async function selectLanguage(next: Language) {
   window.dispatchEvent(new Event("zaad:flush"));
   await saves.drain();
-  await db.preferences.put({ id: "language", value: next });
+  await saves.enqueue(() => db.preferences.put({ id: "language", value: next }));
   try {
     localStorage.setItem("zaad-language", next);
   } catch {

@@ -12,6 +12,7 @@
     respond "{err.status_text}" {err.status_code}
   }
   route {
+    encode zstd gzip
     header -Server
     header {
       Strict-Transport-Security "max-age=31536000"
@@ -72,6 +73,7 @@
     basic_auth {
       {$ZAAD_REVIEW_USER} {$ZAAD_REVIEW_PASSWORD_HASH}
     }
+    encode zstd gzip
     @nonRead not method GET HEAD
     respond @nonRead 405
     root * /srv/zaad/review/current
