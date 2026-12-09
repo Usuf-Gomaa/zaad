@@ -1,3 +1,4 @@
+import { ModuleIcon } from "../../components/ModuleIcon";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { modules, type ModuleDescriptor } from "../../app/modules";
@@ -51,7 +52,10 @@ export default function ModuleDirectory() {
             <span className="badge">
               {t(`modules.status.${module.availability}`)}
             </span>
-            <h2>{t(module.titleKey)}</h2>
+            <h2>
+              <ModuleIcon id={module.id} />
+              {t(module.titleKey)}
+            </h2>
             <p>{t(module.descriptionKey)}</p>
             <NavLink className="button" to={module.path}>
               {t(

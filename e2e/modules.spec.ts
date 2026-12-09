@@ -39,7 +39,7 @@ test("module directory, honest planned routes and saved shortcuts work in both d
     ).toBeVisible();
     await expect(
       page.getByText(
-        "This section is planned and its features are not implemented yet. Existing tools remain available.",
+        "This section is coming later. You can use the available tools now.",
         { exact: true },
       ),
     ).toBeVisible();

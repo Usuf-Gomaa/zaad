@@ -10,11 +10,20 @@ import { db, saveDraft, saves, type Dua } from "../../db";
 export function DuaEditor({
   initial,
   close,
+  focusOnOpen = false,
 }: {
   initial: Dua;
+  focusOnOpen?: boolean;
   close: () => void;
 }) {
   useLanguage();
+  const textField = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (!focusOnOpen) return;
+    const field = textField.current;
+    field?.focus({ preventScroll: true });
+    field?.scrollIntoView?.({ block: "center", behavior: "instant" });
+  }, [focusOnOpen]);
   const [dua, setDua] = useState(initial),
     [status, setStatus] = useState("تم الحفظ"),
     [focus, setFocus] = useState(false);
@@ -87,6 +96,7 @@ export function DuaEditor({
           dir="auto"
           aria-label={tr("نص الدعاء")}
           className="prayer"
+          ref={textField}
           maxLength={100000}
           value={dua.text}
           onChange={(e) => change({ text: e.target.value })}

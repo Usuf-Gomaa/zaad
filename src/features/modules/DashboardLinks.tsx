@@ -1,3 +1,4 @@
+import { ModuleIcon } from "../../components/ModuleIcon";
 import { NavLink } from "react-router-dom";
 import { modules } from "../../app/modules";
 import { t, useLanguage } from "../../i18n";
@@ -23,6 +24,7 @@ export function DashboardLinks() {
           (module) =>
             module && (
               <NavLink className="button" key={module.id} to={module.path}>
+                <ModuleIcon id={module.id} size={20} />
                 {t(module.titleKey)}
               </NavLink>
             ),

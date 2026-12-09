@@ -79,6 +79,7 @@ export default function Day() {
             value={visible.filter((t) => t.done).length}
           />
           <form
+            className="planner-form"
             onSubmit={(e) => {
               e.preventDefault();
               if (title.trim())

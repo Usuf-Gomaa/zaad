@@ -19,6 +19,7 @@ export default function Duas() {
   const categories = useLiveQuery(() => db.categories.toArray(), []) || [],
     duas = useLiveQuery(() => db.duas.orderBy("order").toArray(), []) || [];
   const [selected, setSelected] = useState<string>(),
+    [focusNew, setFocusNew] = useState<string>(),
     [search, setSearch] = useState(""),
     [cat, setCat] = useState("all"),
     [newCategory, setNewCategory] = useState("");
@@ -54,7 +55,10 @@ export default function Duas() {
                   origin: "personal",
                   updatedAt: Date.now(),
                 });
+                setSearch("");
+                setCat("all");
                 setSelected(id);
+                setFocusNew(id);
               })
             }
           >
@@ -71,7 +75,7 @@ export default function Duas() {
           </label>
           <label>
             {tr(" التصنيف ")}
-            <select value={cat} onChange={(e) => setCat(e.target.value)}>
+            <select aria-label={tr("التصنيف")} value={cat} onChange={(e) => setCat(e.target.value)}>
               <option value="all">{tr("كل الدعوات")}</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -139,10 +143,10 @@ export default function Duas() {
                 <button
                   className={selected === d.id ? "selected" : ""}
                   key={d.id}
-                  onClick={() => setSelected(d.id)}
+                  onClick={() => { setFocusNew(undefined); setSelected(d.id); }}
                 >
                   {d.pinned ? "★ " : ""}
-                  {d.text.slice(0, 70) || "دعاء جديد"}
+                  {d.text.slice(0, 70) || tr("دعاء جديد")}
                   <small>
                     {categories.find((c) => c.id === d.categoryId)
                       ? categoryLabel(
@@ -158,6 +162,7 @@ export default function Duas() {
         {dua ? (
           <DuaEditor
             key={dua.id}
+            focusOnOpen={focusNew === dua.id}
             initial={dua}
             close={() => setSelected(undefined)}
           />

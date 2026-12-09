@@ -1,5 +1,7 @@
 // Keep Arabic and English together for new UI message IDs. Neither is fetched remotely.
 export const messages: Record<string, readonly [string, string]> = {
+  'guidance.steps': ['خطوات الإرشاد', 'Guidance steps'],
+  'language.saving': ['جارٍ تغيير اللغة…', 'Changing language…'],
   'navigation.skip': ['انتقل إلى المحتوى', 'Skip to content'],
   'route.loading': ['جارٍ فتح القسم…', 'Opening section…'],
   'route.error.title': ['تعذر فتح هذا القسم', 'This section could not be opened'],
@@ -14,7 +16,7 @@ export const messages: Record<string, readonly [string, string]> = {
   'modules.pin': ['تثبيت {module} في الوصول السريع', 'Pin {module} to quick access'],
   'modules.back': ['العودة إلى الأقسام', 'Back to modules'],
   'modules.personalLink': ['افتح دفتر أدعيتك الشخصية', 'Open your personal du’a notebook'],
-  'modules.unavailable': ['هذا القسم ضمن الخطة ولم تنفذ وظائفه بعد. الأدوات الحالية تظل متاحة.', 'This section is planned and its features are not implemented yet. Existing tools remain available.'],
+  'modules.unavailable': ['هذا القسم قادم لاحقاً. يمكنك استخدام الأدوات المتاحة الآن.', 'This section is coming later. You can use the available tools now.'],
   'modules.status.available': ['متاح', 'Available'],
   'modules.status.tracking_only': ['متابعة شخصية؛ الإرشاد قيد المراجعة', 'Personal tracking; guidance pending review'],
   'modules.status.planned': ['مخطط — غير متاح بعد', 'Planned — not available yet'],
@@ -63,7 +65,7 @@ export const messages: Record<string, readonly [string, string]> = {
   'storage.refresh': ['تحديث تقدير المساحة', 'Refresh storage estimate'],
   'packs.title': ['حزم المحتوى دون اتصال', 'Offline content packs'],
   'packs.boundary': ['إزالة الحزم القابلة للتنزيل لا تمسح الأدعية أو الملاحظات أو التقدم. مساحة الكاش تختلف عن الذاكرة التشغيلية.', 'Removing downloadable packs does not delete du’as, notes or progress. Cache storage differs from runtime memory.'],
-  'packs.noApproved': ['لا توجد حزم مرجعية جديدة معتمدة للتنزيل في M04.', 'No new reference packs are approved for download in M04.'],
+  'packs.noApproved': ['لا توجد حزم مرجعية جديدة معتمدة للتنزيل حالياً.', 'No new reference packs are approved for download yet.'],
   'packs.empty': ['لا توجد حزم مرجعية مستقلة مثبتة.', 'No independent reference packs are installed.'],
   'packs.remove': ['إزالة ملفات هذه الحزمة فقط', 'Remove this pack’s files only'],
   'packs.removeConfirm': ['إزالة ملفات الحزمة القابلة لإعادة التنزيل فقط؟ تبقى جميع بياناتك الشخصية.', 'Remove only this downloadable pack? All personal data remains.'],
